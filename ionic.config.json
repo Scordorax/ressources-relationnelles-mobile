@@ -1,0 +1,7 @@
+{
+  "name": "ressources-relationnelles-mobile",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
