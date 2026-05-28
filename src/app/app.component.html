@@ -3,12 +3,8 @@
   <!-- MENU GLOBAL -->
   <app-navbar *ngIf="!hideUI"></app-navbar>
 
-  <!-- CONTENU -->
-  <ion-content [fullscreen]="true">
-
-    <ion-router-outlet></ion-router-outlet>
-
-  </ion-content>
+  <!-- ROUTER -->
+  <ion-router-outlet></ion-router-outlet>
 
   <!-- FOOTER -->
   <app-footer *ngIf="!hideUI"></app-footer>
