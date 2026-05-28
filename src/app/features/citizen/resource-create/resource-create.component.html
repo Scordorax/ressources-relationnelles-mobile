@@ -39,13 +39,13 @@
 
       <div class="form-group">
         <label class="form-label">Titre *</label>
-        <input
+        <ion-input
           type="text"
           formControlName="title"
           class="form-input"
           [class.form-input--error]="isInvalid('title')"
           placeholder="Titre de votre ressource"
-        />
+        ></ion-input>
         @if (isInvalid('title')) {
           <span class="form-error">Le titre est requis (min. 5 caractères)</span>
         }
@@ -53,13 +53,13 @@
 
       <div class="form-group">
         <label class="form-label">Description *</label>
-        <textarea
+        <ion-textarea
           formControlName="description"
           class="form-textarea"
           [class.form-input--error]="isInvalid('description')"
           placeholder="Décrivez brièvement votre ressource"
           rows="4"
-        ></textarea>
+        ></ion-textarea>
         @if (isInvalid('description')) {
           <span class="form-error">La description est requise</span>
         }
@@ -67,34 +67,38 @@
 
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">Type de ressource *</label>
-          <select
-            formControlName="type"
-            class="form-select"
-            [class.form-input--error]="isInvalid('type')"
-          >
-            <option value="" disabled>Sélectionner un type</option>
-            @for (t of TYPES; track t.value) {
-              <option [value]="t.value">{{ t.label }}</option>
-            }
-          </select>
+          <ion-item class="form-input-item" lines="none">
+            <ion-label position="stacked">Type de ressource *</ion-label>
+            <ion-select
+              formControlName="type"
+              interface="popover"
+              [class.form-input--error]="isInvalid('type')"
+            >
+              <ion-select-option value="" disabled>Sélectionner un type</ion-select-option>
+              @for (t of TYPES; track t.value) {
+                <ion-select-option [value]="t.value">{{ t.label }}</ion-select-option>
+              }
+            </ion-select>
+          </ion-item>
           @if (isInvalid('type')) {
             <span class="form-error">Le type est requis</span>
           }
         </div>
 
         <div class="form-group">
-          <label class="form-label">Catégorie *</label>
-          <select
-            formControlName="category_id"
-            class="form-select"
-            [class.form-input--error]="isInvalid('category_id')"
-          >
-            <option value="" disabled>Sélectionner une catégorie</option>
-            @for (cat of categories(); track cat.id) {
-              <option [value]="cat.id">{{ cat.name }}</option>
-            }
-          </select>
+          <ion-item class="form-input-item" lines="none">
+            <ion-label position="stacked">Catégorie *</ion-label>
+            <ion-select
+              formControlName="category_id"
+              interface="popover"
+              [class.form-input--error]="isInvalid('category_id')"
+            >
+              <ion-select-option value="" disabled>Sélectionner une catégorie</ion-select-option>
+              @for (cat of categories(); track cat.id) {
+                <ion-select-option [value]="cat.id">{{ cat.name }}</ion-select-option>
+              }
+            </ion-select>
+          </ion-item>
           @if (isInvalid('category_id')) {
             <span class="form-error">La catégorie est requise</span>
           }
@@ -103,12 +107,12 @@
 
       <div class="form-group">
         <label class="form-label">Tags</label>
-        <input
+        <ion-input
           type="text"
           formControlName="tags"
           class="form-input"
           placeholder="Séparés par des virgules (ex: participation, citoyenneté)"
-        />
+        ></ion-input>
         <span class="form-hint">Ajoutez des tags pour faciliter la recherche de votre ressource</span>
       </div>
     </div>
@@ -119,13 +123,13 @@
 
       <div class="form-group">
         <label class="form-label">Contenu de la ressource *</label>
-        <textarea
+        <ion-textarea
           formControlName="content"
           class="form-textarea form-textarea--tall"
           [class.form-input--error]="isInvalid('content')"
           placeholder="Rédigez le contenu de votre ressource..."
           rows="8"
-        ></textarea>
+        ></ion-textarea>
         @if (isInvalid('content')) {
           <span class="form-error">Le contenu est requis</span>
         }
@@ -142,7 +146,7 @@
     <div class="sidebar-card">
       <h3 class="sidebar-card__title">Publication</h3>
 
-      <button
+      <ion-button
         class="btn btn--primary btn--submit"
         [disabled]="loading()"
         (click)="submit()"
@@ -151,9 +155,9 @@
           <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/>
         </svg>
         Soumettre pour validation
-      </button>
+      </ion-button>
 
-      <button
+      <ion-button
         class="btn btn--draft"
         [disabled]="loading()"
         (click)="saveDraft()"
@@ -162,7 +166,7 @@
           <path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/>
         </svg>
         Sauvegarder en brouillon
-      </button>
+      </ion-button>
     </div>
 
     <!-- Guide de rédaction -->

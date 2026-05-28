@@ -2,13 +2,14 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CommentService } from '../../../core/services/comment.service';
 import { ClickOutsideDirective } from '../../../shared/directives/click-outside.directive';
+import { IonicModule } from '@ionic/angular';
 
 @Component({
   selector: 'app-reported-comments',
   standalone: true,
-  imports: [CommonModule, ClickOutsideDirective],
-  templateUrl: './reported-comments.component.html',
-  styleUrl: './reported-comments.component.scss'
+  imports: [CommonModule, ClickOutsideDirective, IonicModule],
+    templateUrl: './reported-comments.component.html',
+    styleUrls: ['./reported-comments.component.scss'],
 })
 export class ReportedCommentsComponent implements OnInit {
 

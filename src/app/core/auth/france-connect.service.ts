@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { tap } from 'rxjs/operators';
 import { TokenService } from './token.service';
 import { AuthResponse } from '../models/user.model';
-import { environment } from '../../../environnement/environment';
+import { environment } from '../../../environments/environment';
 
 const FC_STATE_KEY = 'fc_state';
 const FC_NONCE_KEY = 'fc_nonce';

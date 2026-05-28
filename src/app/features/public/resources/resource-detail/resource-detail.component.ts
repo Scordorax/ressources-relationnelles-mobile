@@ -2,6 +2,9 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { IonicModule } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { documentText, settings, chatbubbles } from 'ionicons/icons';
 
 import { ResourceService } from '../../../../core/services/resource.service';
 import { CommentService } from '../../../../core/services/comment.service';
@@ -14,7 +17,7 @@ import { Comment } from '../../../../core/models/comment.model';
 @Component({
   selector: 'app-resource-detail',
   standalone: true,
-  imports: [RouterLink, CommonModule, FormsModule],
+  imports: [RouterLink, CommonModule, FormsModule, IonicModule],
   templateUrl: './resource-detail.component.html',
   styleUrl: './resource-detail.component.scss'
 })
@@ -24,6 +27,7 @@ export class ResourceDetailComponent implements OnInit {
   private commentSvc = inject(CommentService);
   private interactionSvc = inject(InteractionService);
   auth = inject(AuthService);
+  activeTab: 'actions' | 'author' = 'actions';
 
   private route = inject(ActivatedRoute);
 
@@ -40,6 +44,14 @@ export class ResourceDetailComponent implements OnInit {
   openMenuId: number | null = null;
 
   expandedReplies = signal<Record<number, boolean>>({});
+
+  constructor() {
+    addIcons({
+      documentText,
+      settings,
+      chatbubbles
+    });
+  }
 
   ngOnInit() {
     const id = Number(this.route.snapshot.paramMap.get('id'));

@@ -1,85 +1,120 @@
+<ion-content class="auth-page">
 
-<div class="auth-page">
-  <div class="auth-card">
-    <h1 class="auth-card__title">Créer un compte</h1>
-    <p class="auth-card__subtitle">
-      Rejoignez notre communauté et contribuez à la participation citoyenne
-    </p>
+  <div class="auth-container">
 
-    @if (success()) {
-      <div class="auth-success">
-        Compte créé avec succès ! Redirection vers la connexion...
-      </div>
-    }
+    <ion-card class="auth-card">
 
-    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form">
+      <ion-card-header>
+        <ion-card-title class="auth-card__title">
+          Créer un compte
+        </ion-card-title>
 
-      <div class="form-group">
-        <label class="form-label" for="fullName">Nom complet</label>
-        <input
-          id="fullName"
-          type="text"
-          formControlName="fullName"
-          class="form-input"
-          placeholder="Jean Dupont"
-        />
-      </div>
+        <ion-card-subtitle class="auth-card__subtitle">
+          Rejoignez notre communauté et contribuez à la participation citoyenne
+        </ion-card-subtitle>
+      </ion-card-header>
 
-      <div class="form-group">
-        <label class="form-label" for="email">Email</label>
-        <input
-          id="email"
-          type="email"
-          formControlName="email"
-          class="form-input"
-          placeholder="votre@email.com"
-        />
-      </div>
+      <ion-card-content>
 
-      <div class="form-group">
-        <label class="form-label" for="password">Mot de passe</label>
-        <input
-          id="password"
-          type="password"
-          formControlName="password"
-          class="form-input"
-          placeholder="••••••••"
-        />
-        @if (form.get('password')?.invalid && form.get('password')?.touched) {
-          <span class="form-hint">Minimum 8 caractères</span>
+        @if (success()) {
+          <div class="auth-success">
+            Compte créé avec succès ! Redirection vers la connexion...
+          </div>
         }
-      </div>
 
-      <div class="form-group">
-        <label class="form-label" for="confirmPassword">Confirmer le mot de passe</label>
-        <input
-          id="confirmPassword"
-          type="password"
-          formControlName="confirmPassword"
-          class="form-input"
-          placeholder="••••••••"
-        />
-        @if (passwordMismatch) {
-          <span class="form-hint form-hint--error">Les mots de passe ne correspondent pas</span>
-        }
-      </div>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form">
 
-      @if (error()) {
-        <div class="auth-error">{{ error() }}</div>
-      }
+          <!-- FULL NAME -->
+          <div class="form-group">
+            <ion-label class="form-label">Nom complet</ion-label>
 
-      <button
-        type="submit"
-        class="btn btn--primary btn--full"
-        [disabled]="form.invalid || loading()"
-      >
-        {{ loading() ? 'Création...' : 'Créer mon compte' }}
-      </button>
-    </form>
+            <ion-input
+              type="text"
+              formControlName="fullName"
+              fill="outline"
+              placeholder="Jean Dupont">
+            </ion-input>
+          </div>
 
-    <p class="auth-card__link">
-      Déjà un compte ?
-      <a routerLink="/auth/login" class="link">Se connecter</a>
-    </p>
+          <!-- EMAIL -->
+          <div class="form-group">
+            <ion-label class="form-label">Email</ion-label>
+
+            <ion-input
+              type="email"
+              formControlName="email"
+              fill="outline"
+              placeholder="votre@email.com">
+            </ion-input>
+          </div>
+
+          <!-- PASSWORD -->
+          <div class="form-group">
+            <ion-label class="form-label">Mot de passe</ion-label>
+
+            <ion-input
+              type="password"
+              formControlName="password"
+              fill="outline"
+              placeholder="••••••••">
+            </ion-input>
+
+            @if (form.get('password')?.invalid && form.get('password')?.touched) {
+              <ion-text class="form-hint">
+                Minimum 8 caractères
+              </ion-text>
+            }
+          </div>
+
+          <!-- CONFIRM PASSWORD -->
+          <div class="form-group">
+            <ion-label class="form-label">Confirmer le mot de passe</ion-label>
+
+            <ion-input
+              type="password"
+              formControlName="confirmPassword"
+              fill="outline"
+              placeholder="••••••••">
+            </ion-input>
+
+            @if (passwordMismatch) {
+              <ion-text class="form-hint form-hint--error">
+                Les mots de passe ne correspondent pas
+              </ion-text>
+            }
+          </div>
+
+          <!-- ERROR -->
+          @if (error()) {
+            <ion-text class="auth-error">
+              {{ error() }}
+            </ion-text>
+          }
+
+          <!-- SUBMIT -->
+          <ion-button
+            expand="block"
+            type="submit"
+            class="btn-primary"
+            [disabled]="form.invalid || loading()">
+
+            {{ loading() ? 'Création...' : 'Créer mon compte' }}
+
+          </ion-button>
+
+        </form>
+
+        <div class="auth-card__link">
+          Déjà un compte ?
+          <ion-router-link routerLink="/auth/login" class="link">
+            Se connecter
+          </ion-router-link>
+        </div>
+
+      </ion-card-content>
+
+    </ion-card>
+
   </div>
-</div>
+
+</ion-content>

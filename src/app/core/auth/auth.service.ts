@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { tap } from 'rxjs/operators';
 import { TokenService } from './token.service';
 import { User, AuthResponse, UserRole } from '../models/user.model';
-import { environment } from '../../../environnement/environment';
+import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {

@@ -1,120 +1,178 @@
-<div class="catalogue">
-  <!-- En-tête -->
-  <div class="catalogue__header">
-    <h1 class="catalogue__title">Catalogue des ressources</h1>
-    <p class="catalogue__subtitle">
-      Explorez notre collection de ressources sur la participation citoyenne
-    </p>
+<ion-content [fullscreen]="true" >
 
-    <div class="catalogue__search-bar">
-      <svg viewBox="0 0 20 20" fill="none" stroke="#9ca3af" stroke-width="2" width="18" height="18">
-        <circle cx="8" cy="8" r="5" />
-        <path d="m14 14 4 4" />
-      </svg>
+  <div class="catalogue">
 
-      <input
-        type="text"
-        placeholder="Rechercher par titre, description ou tags..."
-        [(ngModel)]="searchQuery"
-        class="catalogue__search-input"
-      />
-    </div>
-  </div>
+    <!-- HEADER -->
+    <div class="catalogue__header">
 
-  <!-- Corps -->
-  <div class="catalogue__body">
+      <h1 class="catalogue__title">
+        Catalogue des ressources
+      </h1>
 
-    <!-- Sidebar filtres -->
-    <aside class="filters">
-      <h3 class="filters__title">Filtres</h3>
-
-      <div class="filters__group">
-        <h4 class="filters__label">Type de ressource</h4>
-
-        @for (t of TYPES; track t.value) {
-          <label class="filters__item">
-            <input
-              type="checkbox"
-              [checked]="isTypeSelected(t.value)"
-              (change)="toggleType(t.value)"
-            />
-            {{ t.label }}
-          </label>
-        }
-      </div>
-
-      <div class="filters__group">
-        <h4 class="filters__label">Catégorie</h4>
-
-        @for (cat of categories(); track cat.id) {
-          <label class="filters__item">
-            <input
-              type="checkbox"
-              [checked]="isCatSelected(cat.id)"
-              (change)="toggleCat(cat.id)"
-            />
-            {{ cat.name }}
-          </label>
-        }
-      </div>
-    </aside>
-
-    <!-- Résultats -->
-    <main class="results">
-      <p class="results__count">
-        {{ filteredResources.length }} ressources trouvées
+      <p class="catalogue__subtitle">
+        Explorez notre collection de ressources sur la participation citoyenne
       </p>
 
-      <!-- 🔥 SCROLL WRAPPER -->
+      <!-- SEARCH -->
+      <div class="catalogue__search-bar">
+
+        <svg viewBox="0 0 20 20" fill="none" stroke="#9ca3af" stroke-width="2" width="18" height="18">
+          <circle cx="8" cy="8" r="5" />
+          <path d="m14 14 4 4" />
+        </svg>
+
+        <ion-input type="text" placeholder="Rechercher..." [(ngModel)]="searchQuery" class="catalogue__search-input">
+        </ion-input>
+
+      </div>
+
+      <!-- ACTION SHEETS BUTTONS -->
+      <div class="catalogue__filters-btns">
+
+        <!-- TYPES -->
+        <!-- BUTTON -->
+        <ion-button id="open-type-modal" fill="outline" size="small">
+          Types
+        </ion-button>
+
+        <!-- MODAL -->
+        <ion-modal #typeModal trigger="open-type-modal">
+          <ng-template>
+
+            <ion-header>
+              <ion-toolbar>
+                <ion-title>Types de ressources</ion-title>
+                <ion-buttons slot="end">
+                  <ion-button (click)="closeModal(typeModal)">Fermer</ion-button>
+                </ion-buttons>
+              </ion-toolbar>
+            </ion-header>
+
+            <ion-content class="ion-padding">
+
+              <ion-list>
+
+                @for (t of TYPES; track t.value) {
+
+                <ion-item lines="none">
+
+                  <ion-checkbox slot="start" [checked]="isTypeSelected(t.value)" (ionChange)="toggleType(t.value)">
+                  </ion-checkbox>
+
+                  <ion-label>
+                    {{ t.label }}
+                  </ion-label>
+
+                </ion-item>
+
+                }
+
+              </ion-list>
+
+            </ion-content>
+
+          </ng-template>
+        </ion-modal>
+        <!-- CATEGORIES -->
+        <ion-button id="open-cat-modal" fill="outline" size="small">
+          Catégories
+        </ion-button>
+
+        <!-- MODAL -->
+        <ion-modal #categoryModal trigger="open-cat-modal">
+          <ng-template>
+
+            <ion-header>
+              <ion-toolbar>
+                <ion-title>Catégories</ion-title>
+                <ion-buttons slot="end">
+                  <ion-button (click)="closeModal(categoryModal)">Fermer</ion-button>
+                </ion-buttons>
+              </ion-toolbar>
+            </ion-header>
+
+            <ion-content class="ion-padding">
+
+              <ion-list>
+
+                @for (cat of categories(); track cat.id) {
+
+                <ion-item lines="none">
+
+                  <ion-checkbox slot="start" [checked]="isCatSelected(cat.id)" (ionChange)="toggleCat(cat.id)">
+                  </ion-checkbox>
+
+                  <ion-label>
+                    {{ cat.name }}
+                  </ion-label>
+
+                </ion-item>
+
+                }
+
+              </ion-list>
+
+            </ion-content>
+
+          </ng-template>
+        </ion-modal>
+
+      </div>
+
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results">
+
       <div class="results__scroll">
 
-        <div class="results__grid">
+        @for (r of filteredResources; track r.id) {
 
-          @for (r of filteredResources; track r.id) {
-            <a class="rcard" [routerLink]="['/resources', r.id]">
+        <ion-card class="rcard" [routerLink]="['/resources', r.id]">
 
-              <div class="rcard__top">
-                <span class="badge" [class]="getBadgeClass(r.type)">
-                  {{ getTypeLabel(r.type) }}
-                </span>
+          <ion-card-header>
+
+            <ion-badge [class]="getBadgeClass(r.type)">
+              {{ getTypeLabel(r.type) }}
+            </ion-badge>
+
+            <ion-card-title>
+              {{ r.title }}
+            </ion-card-title>
+
+          </ion-card-header>
+
+          <ion-card-content>
+
+            <p class="rcard__desc">
+              {{ r.content | slice:0:130 }}...
+            </p>
+
+            <div class="rcard__footer">
+
+              <span class="rcard__views">
+                <ion-icon name="eye-outline"></ion-icon>
+                1234
+              </span>
+
+              <div class="rcard__tags">
+                <span class="tag">participation</span>
               </div>
 
-              <h3 class="rcard__title">{{ r.title }}</h3>
-
-              <p class="rcard__desc">
-                {{ r.content | slice:0:130 }}...
-              </p>
-
-              <div class="rcard__footer">
-                <span class="rcard__views">
-                  <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
-                    <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
-                    <path
-                      fill-rule="evenodd"
-                      d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                  1234
-                </span>
-
-                <div class="rcard__tags">
-                  <span class="tag">participation</span>
-                </div>
-              </div>
-
-            </a>
-          }
-
-          @empty {
-            <div class="results__empty">
-              <p>Aucune ressource ne correspond à votre recherche.</p>
             </div>
-          }
 
+          </ion-card-content>
+
+        </ion-card>
+
+        }
+
+        @empty {
+        <div class="results__empty">
+          <p>Aucune ressource trouvée</p>
         </div>
-      </div>
-    </main>
+        }
 
-  </div>
-</div>
+      </div>
+
+    </div>

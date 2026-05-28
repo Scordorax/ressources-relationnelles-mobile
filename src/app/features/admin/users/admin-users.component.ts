@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IonicModule } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
 import { AdminService } from '../../../core/services/admin.service';
 import { User } from '../../../core/models/user.model';
@@ -9,9 +10,9 @@ type StatusFilter = 'all' | 'active' | 'banned';
 @Component({
   selector: 'app-admin-users',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, IonicModule],
   templateUrl: './admin-users.component.html',
-  styleUrl: './admin-users.component.scss'
+  styleUrls: ['./admin-users.component.scss']
 })
 export class AdminUsersComponent implements OnInit {
   private adminSvc = inject(AdminService);

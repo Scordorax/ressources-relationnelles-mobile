@@ -4,21 +4,21 @@
     <h1 class="page-title">Mes ressources</h1>
     <p class="page-sub">Gérez vos ressources créées et en cours de rédaction</p>
   </div>
-  <a routerLink="/citizen/resources/create" class="btn btn--primary">
+  <ion-button routerLink="/citizen/resources/create" class="btn btn--primary">
     + Créer
-  </a>
+  </ion-button>
 </div>
 
 <!-- Onglets de filtre (image 3) -->
 <div class="tabs">
   @for (tab of tabs(); track tab.key) {
-    <button
+    <ion-button
       class="tab"
       [class.tab--active]="activeTab() === tab.key"
       (click)="activeTab.set(tab.key)"
     >
       {{ tab.label }} ({{ tab.count }})
-    </button>
+    </ion-button>
   }
 </div>
 

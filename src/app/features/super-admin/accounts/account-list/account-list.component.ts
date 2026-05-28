@@ -2,6 +2,7 @@ import { Component, OnInit, signal, computed } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
+import { IonicModule } from '@ionic/angular';
 
 import { Account } from "../../../../core/models/account.model";
 import { UserRole } from "../../../../core/models/user.model";
@@ -12,7 +13,7 @@ import { SuperAdminService } from "../../../../core/services/super-admin.service
   selector: 'app-account-list',
   templateUrl: './account-list.component.html',
   styleUrls: ['./account-list.component.scss'],
-  imports: [CommonModule, FormsModule, RouterModule]
+  imports: [CommonModule, FormsModule, RouterModule, IonicModule]
 })
 export class AccountListComponent implements OnInit {
 

@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { IonicModule } from '@ionic/angular';
 import { AuthService } from '../../../core/auth/auth.service';
 import { ResourceService } from '../../../core/services/resource.service';
 import { Resource, ResourceStatus } from '../../../core/models/resource.model';
@@ -11,9 +12,9 @@ type TabKey = 'all' | 'published' | 'pending' | 'draft';
 @Component({
   selector: 'app-my-resources',
   standalone: true,
-  imports: [RouterLink, CommonModule],
+  imports: [RouterLink, CommonModule, IonicModule],
   templateUrl: './my-resources.component.html',
-  styleUrl: './my-resources.component.scss'
+  styleUrls: ['./my-resources.component.scss']
 })
 export class MyResourcesComponent implements OnInit {
   private resSvc = inject(ResourceService);

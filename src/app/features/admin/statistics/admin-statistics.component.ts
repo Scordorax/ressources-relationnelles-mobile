@@ -1,14 +1,15 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IonicModule } from '@ionic/angular';
 import { AdminService } from '../../../core/services/admin.service';
 import { PlatformStatistics } from '../../../core/models/statistics.model';
 
 @Component({
   selector: 'app-admin-statistics',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IonicModule],
   templateUrl: './admin-statistics.component.html',
-  styleUrl: './admin-statistics.component.scss'
+  styleUrls: ['./admin-statistics.component.scss']
 })
 export class AdminStatisticsComponent implements OnInit {
   private adminSvc = inject(AdminService);

@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { InteractionType, ResourceInteraction } from '../models/interaction.model';
-import { environment } from '../../../environnement/environment';
+import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class InteractionService {

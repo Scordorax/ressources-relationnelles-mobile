@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
+import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
 import { ResourceService } from '../../../core/services/resource.service';
 import { CategoryService } from '../../../core/services/category.service';
@@ -11,9 +12,9 @@ type AlertType = 'draft' | 'submitted' | null;
 @Component({
   selector: 'app-resource-create',
   standalone: true,
-  imports: [RouterLink, ReactiveFormsModule, CommonModule],
+  imports: [RouterLink, ReactiveFormsModule, CommonModule, IonicModule],
   templateUrl: './resource-create.component.html',
-  styleUrl: './resource-create.component.scss'
+  styleUrls: ['./resource-create.component.scss']
 })
 export class ResourceCreateComponent implements OnInit {
   private fb          = inject(FormBuilder);

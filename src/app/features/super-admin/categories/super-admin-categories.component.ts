@@ -1,15 +1,16 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
+import { IonicModule } from '@ionic/angular';
 import { CategoryService } from '../../../core/services/category.service';
 import { Category } from '../../../core/models/category.model';
 
 @Component({
   selector: 'app-super-admin-categories',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, IonicModule],
   templateUrl: './super-admin-categories.component.html',
-  styleUrl: './super-admin-categories.component.scss'
+  styleUrls: ['./super-admin-categories.component.scss']
 })
 export class SuperAdminCategoriesComponent implements OnInit {
   private catSvc = inject(CategoryService);

@@ -7,11 +7,12 @@ import {
 } from '@angular/forms';
 
 import { CommonModule } from '@angular/common';
+import { IonicModule } from '@ionic/angular';
 
 import { AuthService } from '../../../core/auth/auth.service';
 import { FranceConnectService } from '../../../core/auth/france-connect.service';
 
-import { NavbarComponent } from '../../../shared/components/navbar/navbar.component';
+
 
 @Component({
   selector: 'app-login',
@@ -20,10 +21,10 @@ import { NavbarComponent } from '../../../shared/components/navbar/navbar.compon
     RouterLink,
     ReactiveFormsModule,
     CommonModule,
-    NavbarComponent
+    IonicModule,
   ],
   templateUrl: './login.component.html',
-  styleUrl: './login.component.scss'
+  styleUrls: ['./login.component.scss']
 })
 export class LoginComponent {
 

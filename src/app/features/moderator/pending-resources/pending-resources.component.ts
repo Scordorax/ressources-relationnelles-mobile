@@ -7,15 +7,16 @@ import { Resource } from '../../../core/models/resource.model';
 import { ClickOutsideDirective } from '../../../shared/directives/click-outside.directive';
 import { InteractionService } from '../../../core/services/interaction.service';
 import { ResourceService } from '../../../core/services/resource.service';
+import { IonicModule } from '@ionic/angular';
 
 type StatusFilter = 'all' | 'published' | 'pending' | 'draft';
 
 @Component({
   selector: 'app-pending-resources',
   standalone: true,
-  imports: [RouterLink, CommonModule, FormsModule, ClickOutsideDirective],
+  imports: [RouterLink, CommonModule, FormsModule, ClickOutsideDirective, IonicModule],
   templateUrl: './pending-resources.component.html',
-  styleUrl: './pending-resources.component.scss'
+  styleUrls: ['./pending-resources.component.scss']
 })
 export class PendingResourcesComponent implements OnInit {
 

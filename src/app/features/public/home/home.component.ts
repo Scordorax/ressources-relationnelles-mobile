@@ -2,6 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { IonicModule } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { ResourceService } from '../../../core/services/resource.service';
 import { CategoryService } from '../../../core/services/category.service';
@@ -16,9 +17,9 @@ import { StatService } from '../../../core/services/stat.service';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, CommonModule, FormsModule, NavbarComponent, FooterComponent],
+  imports: [RouterLink, CommonModule, FormsModule, IonicModule],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.scss'
+  styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements OnInit {
   private resourceSvc = inject(ResourceService);

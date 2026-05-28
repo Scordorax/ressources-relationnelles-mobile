@@ -2,20 +2,21 @@
 
   <h1>Créer un compte</h1>
 
-  <input [(ngModel)]="form.firstname" type="text" placeholder="Prénom" />
-  <input [(ngModel)]="form.lastname" type="text" placeholder="Nom" />
-  <input [(ngModel)]="form.email" type="email" placeholder="Email" />
-  <input [(ngModel)]="form.password" type="password" placeholder="Mot de passe" />
+  <ion-input [(ngModel)]="form.firstname" type="text" placeholder="Prénom"></ion-input>
+  <ion-input [(ngModel)]="form.lastname" type="text" placeholder="Nom"></ion-input>
+  <ion-input [(ngModel)]="form.email" type="email" placeholder="Email"></ion-input>
+  <ion-input [(ngModel)]="form.password" type="password" placeholder="Mot de passe"></ion-input>
 
-  <select [(ngModel)]="form.roles">
+  <ion-item>
+    <ion-label>Rôle</ion-label>
+    <ion-select [(ngModel)]="form.roles">
+      <ion-select-option value="ROLE_USER">USER</ion-select-option>
+      <ion-select-option value="ROLE_MODERATOR">MODERATOR</ion-select-option>
+      <ion-select-option value="ROLE_ADMIN">ADMIN</ion-select-option>
+      <ion-select-option value="ROLE_SUPER_ADMIN">SUPER ADMIN</ion-select-option>
+    </ion-select>
+  </ion-item>
 
-    <option value="ROLE_USER">USER</option>
-    <option value="ROLE_MODERATOR">MODERATOR</option>
-    <option value="ROLE_ADMIN">ADMIN</option>
-    <option value="ROLE_SUPER_ADMIN">SUPER ADMIN</option>
-
-  </select>
-
-  <button (click)="submit()">Créer</button>
+  <ion-button expand="block" (click)="submit()">Créer</ion-button>
 
 </div>
