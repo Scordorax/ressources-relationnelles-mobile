@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'http://localhost:8000/api'
+  apiUrl: 'http://10.124.186.41:8000/api'
 };
