@@ -1,11 +1,16 @@
 $blue: #2563eb;
 
-// En-tête
+/* ========================
+   EN-TÊTE
+======================== */
 .dash-header {
-  margin-bottom: 1.75rem;
+  padding: 1.25rem 1rem 0.5rem;
+  background: #fff;
+  border-bottom: 1px solid #f3f4f6;
+  margin-bottom: 0.5rem;
 
   &__title {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
     font-weight: 700;
     color: #111827;
     margin: 0 0 4px;
@@ -14,140 +19,137 @@ $blue: #2563eb;
   &__sub {
     font-size: 14px;
     color: #6b7280;
-    margin: 0;
+    margin: 0 0 0.75rem;
   }
 }
 
-// Grille de stats
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 1.5rem;
-}
-
-.stat-card {
+/* ========================
+   SECTIONS
+======================== */
+.section {
+  margin-bottom: 0.5rem;
   background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  padding: 1.25rem;
-
-  &__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-  }
-
-  &__label {
-    font-size: 13px;
-    color: #6b7280;
-    font-weight: 500;
-  }
-
-  &__icon { color: #d1d5db; }
-
-  &__value {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #111827;
-    margin: 0 0 4px;
-  }
-
-  &__detail {
-    font-size: 12px;
-    color: #9ca3af;
-    margin: 0 0 4px;
-  }
-
-  &__trend {
-    font-size: 12px;
-    font-weight: 500;
-    margin: 0;
-
-    &--up   { color: #16a34a; }
-    &--down { color: #dc2626; }
-  }
-}
-
-// Ligne du bas (activité + à lire)
-.dash-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 1.5rem;
-}
-
-.dash-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  padding: 1.25rem;
+  border-top: 1px solid #f3f4f6;
+  border-bottom: 1px solid #f3f4f6;
+  padding: 1rem;
 
   &__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 1.25rem;
+    margin-bottom: 0.75rem;
   }
 
   &__title {
     font-size: 15px;
     font-weight: 600;
     color: #111827;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    margin: 0 0 0.75rem;
   }
 
   &__link {
     font-size: 13px;
     font-weight: 500;
-    color: #374151;
+    color: $blue;
     text-decoration: none;
-    background: #f3f4f6;
-    padding: 4px 12px;
-    border-radius: 6px;
-    &:hover { background: #e5e7eb; }
+    &:hover { text-decoration: underline; }
   }
 }
 
-// Activité
-.activity-list {
+/* ========================
+   STAT CARDS (liste)
+======================== */
+.stat-card {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid #f3f4f6;
 
-.activity-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  text-decoration: none;
-  padding: 8px;
-  border-radius: 8px;
-  transition: background 0.12s;
+  &:last-child { border-bottom: none; }
 
-  &:hover { background: #f9fafb; }
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
 
   &__icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
+    color: #9ca3af;
+    flex-shrink: 0;
+  }
+
+  &__label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  &__trend {
+    font-size: 12px;
+    font-weight: 500;
+    &--up   { color: #16a34a; }
+    &--down { color: #dc2626; }
+  }
+}
+
+/* ========================
+   LIST ITEMS
+======================== */
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f3f4f6;
+  text-decoration: none;
+  transition: background 0.1s;
+
+  &:last-child { border-bottom: none; }
+
+  &:active { background: #f9fafb; }
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
     background: #eff6ff;
     color: $blue;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+
+    &--clock {
+      background: #fef9c3;
+      color: #ca8a04;
+    }
+
+    &--blue  { background: #eff6ff; color: $blue; }
+    &--green { background: #dcfce7; color: #16a34a; }
+    &--red   { background: #fee2e2; color: #dc2626; }
   }
 
-  &__body { flex: 1; min-width: 0; }
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
 
   &__title {
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
     color: #111827;
     margin: 0 0 2px;
     white-space: nowrap;
@@ -158,80 +160,55 @@ $blue: #2563eb;
   &__desc {
     font-size: 12px;
     color: #9ca3af;
-    margin: 0 0 4px;
+    margin: 0 0 3px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  &__views {
-    display: flex;
-    align-items: center;
-    gap: 4px;
+  &__meta {
     font-size: 12px;
+    color: #9ca3af;
+    margin: 0;
+  }
+
+  &__label {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+  }
+
+  &__arrow {
+    color: #d1d5db;
+    flex-shrink: 0;
+  }
+
+  &--action {
+    padding: 14px 0;
+  }
+}
+
+/* ========================
+   EMPTY STATE
+======================== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+  gap: 12px;
+
+  &__text {
+    font-size: 14px;
     color: #9ca3af;
     margin: 0;
   }
 }
 
-// Vide
-.dash-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 1rem;
-  gap: 12px;
-
-  &__text { font-size: 14px; color: #9ca3af; margin: 0; }
-}
-
-// Actions rapides
-.quick-actions {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  padding: 1.25rem;
-
-  &__title {
-    font-size: 15px;
-    font-weight: 600;
-    color: #111827;
-    margin: 0 0 1rem;
-  }
-
-  &__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-}
-
-.quick-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 1.5rem 1rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
-  color: #374151;
-  transition: border-color 0.12s, background 0.12s;
-  svg { color: #9ca3af; }
-
-  &:hover {
-    border-color: $blue;
-    background: #eff6ff;
-    color: $blue;
-    svg { color: $blue; }
-  }
-}
-
-// Boutons utilitaires
+/* ========================
+   BOUTONS
+======================== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -244,6 +221,12 @@ $blue: #2563eb;
   border: none;
   text-decoration: none;
 
-  &--outline { background: #fff; border: 1.5px solid #d1d5db; color: #374151; &:hover { border-color: $blue; color: $blue; } }
-  &--sm      { padding: 7px 14px; font-size: 13px; }
+  &--outline {
+    background: #fff;
+    border: 1.5px solid #d1d5db;
+    color: #374151;
+    &:hover { border-color: $blue; color: $blue; }
+  }
+
+  &--sm { padding: 7px 14px; font-size: 13px; }
 }

@@ -1,7 +1,6 @@
-import { Component, OnInit, inject, signal, computed } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { IonicModule } from '@ionic/angular';
 import { AuthService } from '../../../core/auth/auth.service';
 import { ResourceService } from '../../../core/services/resource.service';
 import { Resource, ResourceStatus } from '../../../core/models/resource.model';
@@ -12,7 +11,7 @@ type TabKey = 'all' | 'published' | 'pending' | 'draft';
 @Component({
   selector: 'app-my-resources',
   standalone: true,
-  imports: [RouterLink, CommonModule, IonicModule],
+  imports: [RouterLink, CommonModule],
   templateUrl: './my-resources.component.html',
   styleUrls: ['./my-resources.component.scss']
 })
