@@ -1,6 +1,68 @@
-// Identique à login.component.scss — partager via un _auth-shared.scss
-@use '../login/login.component' as *; // ou dupliquer les styles
+.auth-page {
+  --background: #f9fafb;
+}
 
+/* 🔥 CENTRAGE IDENTIQUE LOGIN */
+.auth-container {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  margin-top: 75px;
+}
+
+/* CARD */
+.auth-card {
+  margin-top: -100px;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  box-shadow: none;
+}
+
+/* TITRES */
+.auth-card__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.auth-card__subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* FORM */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+}
+
+/* INPUTS IONIC */
+ion-input {
+  --background: #f9fafb;
+  --border-radius: 8px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+/* SUCCESS */
 .auth-success {
   background: #ecfdf5;
   color: #065f46;
@@ -12,8 +74,42 @@
   text-align: center;
 }
 
+/* ERROR */
+.auth-error {
+  display: block;
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+/* HINT */
 .form-hint {
   font-size: 12px;
   color: #9ca3af;
-  &--error { color: #dc2626; }
+
+  &--error {
+    color: #dc2626;
+  }
+}
+
+/* LINK */
+.auth-card__link {
+  margin-top: 1.25rem;
+  font-size: 14px;
+  color: #6b7280;
+  text-align: center;
+}
+
+.link {
+  color: #2563eb;
+  font-weight: 500;
+}
+
+/* BUTTON */
+.btn-primary {
+  --background: #2563eb;
+  --border-radius: 8px;
 }

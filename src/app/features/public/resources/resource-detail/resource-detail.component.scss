@@ -18,7 +18,7 @@ $blue: #2563eb;
 
   &__layout {
     display: grid;
-    grid-template-columns: 1fr 300px;
+   // grid-template-columns: 1fr 300px;
     gap: 2rem;
     align-items: start;
   }
@@ -136,6 +136,7 @@ $blue: #2563eb;
 }
 
 .comment {
+  padding: 1rem;
   display: flex;
   gap: 12px;
 
@@ -410,7 +411,7 @@ $blue: #2563eb;
 
   &__menu {
     position: relative;
-    
+
   }
 
   &__dropdown {

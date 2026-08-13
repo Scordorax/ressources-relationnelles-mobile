@@ -2,20 +2,30 @@ import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ModeratorService } from '../../../core/services/moderator.service';
 import { Resource } from '../../../core/models/resource.model';
-import { ClickOutsideDirective } from '../../../shared/directives/click-outside.directive';
 import { InteractionService } from '../../../core/services/interaction.service';
 import { ResourceService } from '../../../core/services/resource.service';
+import {
+  IonList, IonItem, IonLabel, IonButton, IonIcon,
+  IonSearchbar, IonSelect, IonSelectOption, IonSpinner
+} from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import {
+  documentText, personOutline, eyeOutline,
+  checkmarkCircleOutline, closeCircleOutline,
+  checkmarkCircle, closeCircle, documentOutline
+} from 'ionicons/icons';
 
 type StatusFilter = 'all' | 'published' | 'pending' | 'draft';
 
 @Component({
   selector: 'app-pending-resources',
   standalone: true,
-  imports: [RouterLink, CommonModule, FormsModule, ClickOutsideDirective],
+  imports: [RouterLink, CommonModule, FormsModule,
+            IonList, IonItem, IonLabel, IonButton, IonIcon,
+            IonSearchbar, IonSelect, IonSelectOption, IonSpinner],
   templateUrl: './pending-resources.component.html',
-  styleUrl: './pending-resources.component.scss'
+  styleUrls: ['./pending-resources.component.scss']
 })
 export class PendingResourcesComponent implements OnInit {
 
@@ -25,6 +35,7 @@ export class PendingResourcesComponent implements OnInit {
   resources    = signal<Resource[]>([]);
   searchQuery  = '';
   statusFilter = signal<StatusFilter>('all');
+  selectedStatus: StatusFilter = 'all';
   dropdownOpen = signal(false);
   loading      = signal(true);
 
@@ -36,6 +47,14 @@ export class PendingResourcesComponent implements OnInit {
     { value: 'pending',   label: 'En attente' },
     { value: 'draft',     label: 'Brouillon' },
   ];
+
+  constructor() {
+    addIcons({
+      documentText, personOutline, eyeOutline,
+      checkmarkCircleOutline, closeCircleOutline,
+      checkmarkCircle, closeCircle, documentOutline
+    });
+  }
 
   ngOnInit() {
     // ✅ CORRECT : on utilise getPendingAll()
@@ -74,6 +93,10 @@ export class PendingResourcesComponent implements OnInit {
       ?? 'Tous les statuts';
   }
 
+  onStatusChange(event: any) {
+    this.statusFilter.set(event.detail.value as StatusFilter);
+  }
+
   /* ───────────────────────────────
    * ACTIONS MODÉRATION
    * ─────────────────────────────── */
@@ -106,7 +129,7 @@ export class PendingResourcesComponent implements OnInit {
   }
 
   /* ───────────────────────────────
-   * DROPDOWN
+   * DROPDOWN (gardé pour compat)
    * ─────────────────────────────── */
   selectStatus(value: StatusFilter) {
     this.statusFilter.set(value);

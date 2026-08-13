@@ -3,13 +3,25 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CategoryService } from '../../../core/services/category.service';
 import { Category } from '../../../core/models/category.model';
+import {
+  IonList, IonItem, IonLabel, IonButton, IonIcon,
+  IonSearchbar, IonSpinner, IonTextarea, IonInput
+} from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import {
+  layers, layersOutline, calendarOutline, createOutline,
+  trashOutline, addOutline, closeOutline,
+  checkmarkCircle, closeCircle
+} from 'ionicons/icons';
 
 @Component({
   selector: 'app-admin-categories',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule,
+            IonList, IonItem, IonLabel, IonButton, IonIcon,
+            IonSearchbar, IonSpinner, IonTextarea, IonInput],
   templateUrl: './admin-categories.component.html',
-  styleUrl: './admin-categories.component.scss'
+  styleUrls: ['./admin-categories.component.scss']
 })
 export class AdminCategoriesComponent implements OnInit {
   private catSvc = inject(CategoryService);
@@ -26,6 +38,14 @@ export class AdminCategoriesComponent implements OnInit {
     name:        ['', [Validators.required, Validators.minLength(2)]],
     description: [''],
   });
+
+  constructor() {
+    addIcons({
+      layers, layersOutline, calendarOutline, createOutline,
+      trashOutline, addOutline, closeOutline,
+      checkmarkCircle, closeCircle
+    });
+  }
 
   filtered = computed(() => {
     const q = this.searchQuery.toLowerCase();
@@ -80,7 +100,7 @@ export class AdminCategoriesComponent implements OnInit {
   }
 
   delete(cat: Category) {
-    if (!confirm(`Supprimer la catégorie "${cat.name}" ?\nLes ressources liées ne seront pas supprimées.`)) return;
+    if (!confirm(`Supprimer "${cat.name}" ?\nLes ressources liées ne seront pas supprimées.`)) return;
     this.catSvc.delete(cat.id).subscribe(() => {
       this.categories.update(list => list.filter(c => c.id !== cat.id));
       this.showToast('Catégorie supprimée', 'success');

@@ -1,8 +1,7 @@
 $blue: #2563eb;
 
 .auth-page {
-  min-height: calc(100vh - 56px);
-  background: #f9fafb;
+  --background: #f9fafb;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -10,34 +9,30 @@ $blue: #2563eb;
 }
 
 .auth-card {
-  background: #fff;
+  margin-top:120px;
+  //width: 100%;
+  max-width: 440px;
   border-radius: 14px;
   border: 1px solid #e5e7eb;
-  padding: 2.5rem;
-  width: 100%;
-  max-width: 440px;
+  box-shadow: none;
 
   &__title {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #111827;
     text-align: center;
-    margin: 0 0 0.5rem;
   }
 
   &__subtitle {
+    text-align: center;
     font-size: 14px;
     color: #6b7280;
-    text-align: center;
-    line-height: 1.6;
-    margin: 0 0 1.75rem;
   }
 
   &__link {
+    margin-top: 1.25rem;
     font-size: 14px;
     color: #6b7280;
     text-align: center;
-    margin: 1.25rem 0 0;
   }
 }
 
@@ -47,7 +42,11 @@ $blue: #2563eb;
   gap: 1.1rem;
 }
 
-.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
 
 .form-label {
   font-size: 13px;
@@ -64,24 +63,21 @@ $blue: #2563eb;
 .form-label-link {
   font-size: 13px;
   color: $blue;
-  text-decoration: none;
-  &:hover { text-decoration: underline; }
 }
 
-.form-input {
-  padding: 10px 14px;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  font-size: 14px;
-  color: #111827;
-  background: #f9fafb;
-  outline: none;
-  transition: border-color 0.15s;
-  &:focus { border-color: $blue; background: #fff; box-shadow: 0 0 0 3px rgba(37,99,235,0.08); }
-  &::placeholder { color: #9ca3af; }
+ion-input {
+  --background: #f9fafb;
+  --border-radius: 8px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+ion-input:focus-within {
+  --background: #fff;
 }
 
 .auth-error {
+  display: block;
   background: #fef2f2;
   color: #dc2626;
   border: 1px solid #fecaca;
@@ -105,78 +101,33 @@ $blue: #2563eb;
     right: 0;
     height: 1px;
     background: #e5e7eb;
-    z-index: 0;
   }
 
   span {
     background: #fff;
     padding: 0 12px;
     position: relative;
-    z-index: 1;
   }
 }
 
-// FranceConnect
+.btn-primary {
+  --background: #2563eb;
+  --border-radius: 8px;
+  font-weight: 500;
+}
+
 .fc-btn {
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 11px 20px;
+  border-radius: 8px;
   border: 1.5px solid #003189;
-  border-radius: 8px;
-  background: #fff;
-  color: #003189;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s;
-  &:hover { background: #eff6ff; }
-
-  &__logo {
-    background: #003189;
-    color: #fff;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 6px;
-    border-radius: 3px;
-  }
+  --background: #fff;
+  --color: #003189;
 }
 
-.btn {
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 500;
-  cursor: pointer;
-  border: none;
-  transition: background 0.15s;
-
-  &--primary {
-    background: $blue;
-    color: #fff;
-    &:hover:not(:disabled) { background: #1d4ed8; }
-    &:disabled { opacity: 0.6; cursor: not-allowed; }
-  }
-
-  &--full { width: 100%; display: block; margin-top: 0.25rem; }
-}
-
-.link {
-  color: $blue;
-  text-decoration: none;
-  font-weight: 500;
-  &:hover { text-decoration: underline; }
-}
-
-.fc-btn {
-  cursor: pointer;
-  width: 320px;   // adapte selon ton design
-  height: 100px;
-  transition: transform 0.2s ease;
-}
-
-.fc-btn:hover {
-  transform: scale(1.03);
+.fc-img {
+  width: 200px;     // ajuste ici la taille
+  height: auto;     // garde les proportions
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;   // centre l’image si besoin
 }

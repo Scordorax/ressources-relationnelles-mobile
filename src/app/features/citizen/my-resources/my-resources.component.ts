@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, computed } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -13,7 +13,7 @@ type TabKey = 'all' | 'published' | 'pending' | 'draft';
   standalone: true,
   imports: [RouterLink, CommonModule],
   templateUrl: './my-resources.component.html',
-  styleUrl: './my-resources.component.scss'
+  styleUrls: ['./my-resources.component.scss']
 })
 export class MyResourcesComponent implements OnInit {
   private resSvc = inject(ResourceService);

@@ -1,147 +1,117 @@
-<div class="accounts-page">
-
-  <!-- Header -->
-  <div class="accounts-page__header">
-    <h1 class="page-title">Gestion des comptes</h1>
-    <p class="page-subtitle">
-      Gérez les utilisateurs et leurs rôles
-    </p>
+<!-- Toast -->
+@if (toast()) {
+  <div class="toast"
+       [class.toast--green]="toast()!.type === 'success'"
+       [class.toast--red]="toast()!.type === 'error'">
+    <ion-icon [name]="toast()!.type === 'success' ? 'checkmark-circle' : 'close-circle'"></ion-icon>
+    {{ toast()!.msg }}
   </div>
+}
 
-  <!-- Table Card -->
-  <div class="table-card">
+<!-- En-tête -->
+<div class="page-header">
+  <div class="page-header__text">
+    <h1 class="page-title">Comptes</h1>
+    <p class="page-subtitle">Gérez les utilisateurs et leurs rôles</p>
+  </div>
+  <ion-button color="primary" size="small" routerLink="/superadmin/accounts/create">
+    <ion-icon slot="start" name="add-outline"></ion-icon>
+    Créer
+  </ion-button>
+</div>
 
-    <!-- Toolbar -->
-    <div class="table-toolbar">
+<!-- Toolbar recherche + filtre rôle -->
+<div class="toolbar">
+  <ion-searchbar
+    [(ngModel)]="search"
+    placeholder="Nom ou email..."
+    [debounce]="300"
+    class="toolbar__search">
+  </ion-searchbar>
 
-      <span class="table-toolbar__count">
-        {{ filtered().length }} compte(s)
-      </span>
+  <ion-select
+    [(ngModel)]="selectedRole"
+    interface="action-sheet"
+    placeholder="Rôle"
+    class="toolbar__select"
+    (ionChange)="onRoleFilterChange($event)">
+    @for (opt of ROLE_OPTIONS; track opt.value) {
+      <ion-select-option [value]="opt.value">{{ opt.label }}</ion-select-option>
+    }
+  </ion-select>
+</div>
 
-      <div class="table-toolbar__right">
+<!-- Compteur -->
+<div class="list-header">
+  <span class="list-header__count">{{ filtered().length }} compte(s)</span>
+</div>
 
-        <!-- Search -->
-        <div class="search-bar">
+<!-- Chargement -->
+@if (loading()) {
+  <div class="state-empty">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Chargement...</p>
+  </div>
+}
 
-          <svg viewBox="0 0 20 20" fill="none" stroke="#9ca3af" stroke-width="2" width="16" height="16">
-            <circle cx="8" cy="8" r="5"></circle>
-            <path d="m14 14 4 4"></path>
-          </svg>
+<!-- Vide -->
+@else if (filtered().length === 0) {
+  <div class="state-empty">
+    <ion-icon name="person-circle-outline" class="state-empty__icon"></ion-icon>
+    <p>Aucun compte trouvé</p>
+  </div>
+}
 
-          <input type="text" placeholder="Rechercher..." [(ngModel)]="search" class="search-bar__input" />
+<!-- Liste -->
+@else {
+  <ion-list lines="none" class="account-list">
+    @for (a of filtered(); track a.id) {
+      <ion-item class="account-item" detail="false">
 
+        <!-- Avatar -->
+        <div slot="start" class="account-item__avatar">
+          {{ getInitial(a) }}
         </div>
 
-        <!-- CREATE BUTTON -->
-        <button class="create-btn" routerLink="/superadmin/accounts/create">
-
-          <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
-
-            <path fill-rule="evenodd"
-              d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
-              clip-rule="evenodd" />
-          </svg>
-
-          Créer un compte
-
-        </button>
-
-      </div>
-
-    </div>
-
-    <!-- TABLE -->
-    <table class="table">
-
-      <thead class="table__head">
-        <tr>
-          <th class="table__th">Utilisateur</th>
-          <th class="table__th">Email</th>
-          <th class="table__th">Rôle</th>
-          <th class="table__th">Créé le</th>
-        </tr>
-      </thead>
-
-      <tbody class="table__body">
-
-        @if (filtered().length === 0) {
-        <tr>
-          <td colspan="5" class="table__empty">
-            Aucun compte trouvé
-          </td>
-        </tr>
-        }
-
-        @else {
-
-        @for (a of filtered(); track a.id) {
-
-        <tr class="table__row">
-
-          <!-- User -->
-          <td class="table__td">
-
-            <div class="user-cell">
-
-              <div class="user-cell__avatar">
-                {{ getInitial(a) }}
-              </div>
-
-              <div class="user-cell__infos">
-                <span class="user-cell__name">
-                  {{ a.firstname }} {{ a.lastname }}
-                </span>
-              </div>
-
-            </div>
-
-          </td>
-
-          <!-- Email -->
-          <td class="table__td table__td--muted">
+        <!-- Contenu -->
+        <ion-label class="account-item__label">
+          <h2 class="account-item__name">{{ a.firstname }} {{ a.lastname }}</h2>
+          <p class="account-item__email">
+            <ion-icon name="mail-outline" class="meta-icon"></ion-icon>
             {{ a.email }}
-          </td>
-
-          <!-- Role -->
-          <td class="table__td">
-
-            <span [ngSwitch]="a.roles[0]">
-
-              <span *ngSwitchCase="'ROLE_MODERATOR'" class=" badge text-bg-warning">
-                MODERATOR
-              </span>
-
-              <span *ngSwitchCase="'ROLE_ADMIN'" class=" badge text-bg-primary">
-                ADMIN
-              </span>
-
-              <span *ngSwitchCase="'ROLE_SUPER_ADMIN'" class=" badge text-bg-danger">
-                SUPER ADMIN
-              </span>
-
-              <span *ngSwitchDefault class="badge text-bg-secondary">
-                USER
-              </span>
-
+          </p>
+          <div class="account-item__badges">
+            <span class="role-badge" [class]="getRoleBadgeClass(a.roles)">
+              {{ getRoleLabel(a.roles) }}
             </span>
-
-          </td>
-
-          <!-- Date -->
-          <td class="table__td table__td--muted">
+          </div>
+          <p class="account-item__date">
+            <ion-icon name="calendar-outline" class="meta-icon"></ion-icon>
             {{ a.createdAt | date:'dd/MM/yyyy' }}
-          </td>
+          </p>
+        </ion-label>
 
-        </tr>
+        <!-- Actions -->
+        <div slot="end" class="account-item__actions">
+          <ion-select
+            [value]="a.roles[0]"
+            interface="action-sheet"
+            class="role-select"
+            (ionChange)="changeRole(a, $event)">
+            <ion-select-option value="ROLE_USER">Citoyen</ion-select-option>
+            <ion-select-option value="ROLE_MODERATOR">Modérateur</ion-select-option>
+            <ion-select-option value="ROLE_ADMIN">Admin</ion-select-option>
+            <ion-select-option value="ROLE_SUPER_ADMIN">Super Admin</ion-select-option>
+          </ion-select>
 
-        }
+          <ion-button fill="clear" size="small" color="danger"
+                      class="action-btn"
+                      (click)="delete(a)">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+        </div>
 
-        }
-
-      </tbody>
-
-    </table>
-
-  </div>
-
-</div>
+      </ion-item>
+    }
+  </ion-list>
+}

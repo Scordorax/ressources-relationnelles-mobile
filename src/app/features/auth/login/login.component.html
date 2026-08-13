@@ -1,46 +1,95 @@
-<div class="auth-page">
-  <div class="auth-card">
-    <h1 class="auth-card__title">Connexion</h1>
-    <p class="auth-card__subtitle">
-      Connectez-vous à votre compte pour accéder à votre espace personnel
-    </p>
+<ion-content class="auth-page">
 
-    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form">
+  <div class="auth-container">
 
-      <div class="form-group">
-        <label class="form-label" for="email">Email</label>
-        <input id="email" type="email" formControlName="email" class="form-input" placeholder="votre@email.com" />
-      </div>
+    <ion-card class="auth-card">
 
-      <div class="form-group">
-        <div class="form-label-row">
-          <label class="form-label" for="password">Mot de passe</label>
-          <a href="#" class="form-label-link">Mot de passe oublié ?</a>
+      <ion-card-header>
+        <ion-card-title class="auth-card__title">
+          Connexion
+        </ion-card-title>
+
+        <ion-card-subtitle class="auth-card__subtitle">
+          Connectez-vous à votre compte pour accéder à votre espace personnel
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form">
+
+          <div class="form-group">
+            <ion-label class="form-label">Email</ion-label>
+
+            <ion-input
+              type="email"
+              formControlName="email"
+              fill="outline"
+              placeholder="votre@email.com">
+            </ion-input>
+          </div>
+
+          <div class="form-group">
+
+            <div class="form-label-row">
+              <ion-label class="form-label">Mot de passe</ion-label>
+
+              <ion-router-link routerLink="/auth/forgot-password" class="form-label-link">
+                Mot de passe oublié ?
+              </ion-router-link>
+            </div>
+
+            <ion-input
+              type="password"
+              formControlName="password"
+              fill="outline"
+              placeholder="••••••••">
+            </ion-input>
+
+          </div>
+
+          @if (error()) {
+            <ion-text class="auth-error">
+              {{ error() }}
+            </ion-text>
+          }
+
+          <ion-button
+            expand="block"
+            type="submit"
+            class="btn-primary"
+            [disabled]="form.invalid || loading()">
+
+            {{ loading() ? 'Connexion...' : 'Se connecter' }}
+
+          </ion-button>
+
+        </form>
+
+        <div class="auth-card__link">
+          Pas encore de compte ?
+          <ion-router-link routerLink="/auth/register" class="form-label-link">
+            S'inscrire
+          </ion-router-link>
         </div>
-        <input id="password" type="password" formControlName="password" class="form-input" placeholder="••••••••" />
-      </div>
 
-      @if (error()) {
-      <div class="auth-error">{{ error() }}</div>
-      }
+        <div class="auth-divider">
+          <span>ou</span>
+        </div>
 
-      <button type="submit" class="btn btn--primary btn--full" [disabled]="form.invalid || loading()">
-        {{ loading() ? 'Connexion...' : 'Se connecter' }}
-      </button>
-    </form>
+        <ion-button
+          class="fc-btn"
+          fill="outline"
+          (click)="loginWithFc()">
 
-    <p class="auth-card__link">
-      Pas encore de compte ?
-      <a routerLink="/auth/register" class="link">S'inscrire</a>
-    </p>
+          <ion-img src="assets/france-connect.png" class="fc-img"></ion-img>
 
-    <div class="auth-divider">
-      <span>ou</span>
-    </div>
+        </ion-button>
 
-    <!-- Bouton FranceConnect -->
-    <button type="button" class="fc-btn" style="margin-left: 55px;" (click)="loginWithFc()">
-      <img src="france-connect.png" alt="FranceConnect" />
-    </button>
+      </ion-card-content>
+
+    </ion-card>
+
   </div>
-</div>
+
+</ion-content>

@@ -13,7 +13,7 @@ type AlertType = 'draft' | 'submitted' | null;
   standalone: true,
   imports: [RouterLink, ReactiveFormsModule, CommonModule],
   templateUrl: './resource-create.component.html',
-  styleUrl: './resource-create.component.scss'
+  styleUrls: ['./resource-create.component.scss']
 })
 export class ResourceCreateComponent implements OnInit {
   private fb          = inject(FormBuilder);
@@ -23,13 +23,13 @@ export class ResourceCreateComponent implements OnInit {
 
   categories    = signal<Category[]>([]);
   loading       = signal(false);
-  alert         = signal<AlertType>(null); // null | 'draft' | 'submitted'
+  alert         = signal<AlertType>(null);
 
   readonly TYPES = [
-    { value: 'article',  label: 'Article' },
-    { value: 'video',    label: 'Vidéo' },
-    { value: 'guide',    label: 'Document' },
-    { value: 'activity', label: 'Podcast' },
+    { value: 'article',  label: 'Article',  icon: '📄' },
+    { value: 'video',    label: 'Vidéo',    icon: '🎬' },
+    { value: 'guide',    label: 'Document', icon: '📚' },
+    { value: 'activity', label: 'Podcast',  icon: '🎙️' },
   ];
 
   readonly GUIDE_TIPS = [

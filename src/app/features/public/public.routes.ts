@@ -10,12 +10,13 @@ export const PUBLIC_ROUTES: Routes = [
     path: 'resources',
     loadComponent: () =>
       import('./resources/resource-list/resource-list.component')
-        .then(m => m.ResourceListComponent)
+        .then(m => m.ResourceListComponent),
   },
   {
     path: 'resources/:id',
     loadComponent: () =>
       import('./resources/resource-detail/resource-detail.component')
-        .then(m => m.ResourceDetailComponent)
+        .then(m => m.ResourceDetailComponent),
+        data: { hideTabs: true }
   }
 ];
