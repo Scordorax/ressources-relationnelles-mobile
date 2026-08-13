@@ -27,7 +27,6 @@ export class SuperAdminStatisticsComponent implements OnInit {
     });
   }
 
-  // ── Export CSV ───────────────────────────────────────────
   exportCSV() {
     const s = this.stats();
     if (!s) return;
@@ -35,12 +34,12 @@ export class SuperAdminStatisticsComponent implements OnInit {
 
     const rows = [
       ['Métrique', 'Valeur', 'Description'],
-      ['Total ressources',          s.total_resources, 'Toutes ressources confondues'],
-      ['Ressources publiées',       s.published,       'En ligne et visibles par tous'],
-      ['Ressources en attente',     s.pending,         'En cours de modération'],
-      ['Ressources non publiées',   s.total_resources - s.published - s.pending, 'Rejetées ou brouillons'],
-      ['Utilisateurs inscrits',     s.total_users,     'Comptes citoyens actifs'],
-      ['Date export',               this.today.toLocaleDateString('fr-FR'), ''],
+      ['Total ressources',        s.total_resources,                           'Toutes ressources confondues'],
+      ['Ressources publiées',     s.published,                                 'En ligne et visibles par tous'],
+      ['Ressources en attente',   s.pending,                                   'En cours de modération'],
+      ['Ressources non publiées', s.total_resources - s.published - s.pending, 'Rejetées ou brouillons'],
+      ['Utilisateurs inscrits',   s.total_users,                               'Comptes citoyens actifs'],
+      ['Date export',             this.today.toLocaleDateString('fr-FR'),      ''],
     ];
 
     const csv  = rows.map(r => r.map(v => `"${v}"`).join(';')).join('\n');
@@ -48,17 +47,16 @@ export class SuperAdminStatisticsComponent implements OnInit {
     const url  = URL.createObjectURL(blob);
     const a    = document.createElement('a');
     a.href     = url;
-    a.download = `statistiques_plateforme_${this.today.toISOString().slice(0,10)}.csv`;
+    a.download = `statistiques_${this.today.toISOString().slice(0,10)}.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
 
     this.exporting.set(false);
-    this.showToast('Fichier CSV téléchargé avec succès');
+    this.showToast('Fichier CSV téléchargé');
   }
 
-  // ── Helpers ──────────────────────────────────────────────
   getPublishedPercent(): number {
     const s = this.stats();
     if (!s || s.total_resources === 0) return 0;

@@ -1,15 +1,22 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CommentService } from '../../../core/services/comment.service';
-import { ClickOutsideDirective } from '../../../shared/directives/click-outside.directive';
-import { IonicModule } from '@ionic/angular';
+import {
+  IonList, IonItem, IonLabel, IonButton, IonIcon, IonSpinner
+} from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import {
+  chatbubbleEllipses, chatbubbleOutline, personOutline, documentOutline,
+  checkmarkCircleOutline, trashOutline, checkmarkCircle, closeCircle
+} from 'ionicons/icons';
 
 @Component({
   selector: 'app-reported-comments',
   standalone: true,
-  imports: [CommonModule, ClickOutsideDirective, IonicModule],
-    templateUrl: './reported-comments.component.html',
-    styleUrls: ['./reported-comments.component.scss'],
+  imports: [CommonModule,
+            IonList, IonItem, IonLabel, IonButton, IonIcon, IonSpinner],
+  templateUrl: './reported-comments.component.html',
+  styleUrls: ['./reported-comments.component.scss'],
 })
 export class ReportedCommentsComponent implements OnInit {
 
@@ -19,6 +26,13 @@ export class ReportedCommentsComponent implements OnInit {
   loading = signal(true);
 
   toast = signal<{ msg: string; type: 'validate' | 'reject' } | null>(null);
+
+  constructor() {
+    addIcons({
+      chatbubbleEllipses, chatbubbleOutline, personOutline, documentOutline,
+      checkmarkCircleOutline, trashOutline, checkmarkCircle, closeCircle
+    });
+  }
 
   ngOnInit() {
     this.commentSvc.getReported().subscribe({

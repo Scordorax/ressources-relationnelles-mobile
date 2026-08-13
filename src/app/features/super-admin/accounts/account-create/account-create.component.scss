@@ -1,21 +1,65 @@
-.create {
+$purple: #7c3aed;
+$green:  #16a34a;
+
+/* ── Toast ─────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 300px;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  z-index: 999;
+  white-space: nowrap;
+  animation: slideUp 0.25s ease;
 
-  input, select {
-    padding: 8px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-  }
+  &--green { background: #ecfdf5; color: $green; border: 1px solid #a7f3d0; }
+  ion-icon { font-size: 18px; }
+}
 
-  button {
-    padding: 10px;
-    background: #2563eb;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-  }
+@keyframes slideUp {
+  from { transform: translateX(-50%) translateY(20px); opacity: 0; }
+  to   { transform: translateX(-50%) translateY(0);    opacity: 1; }
+}
+
+/* ── En-tête ────────────────────────────────────────────── */
+.page-header {
+  padding: 16px 16px 8px;
+  background: #fff;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.back-btn {
+  margin-bottom: 8px;
+  --color: #6b7280;
+}
+
+.page-header__text {}
+.page-title    { font-size: 1.4rem; font-weight: 700; color: #111827; margin: 0 0 2px; }
+.page-subtitle { font-size: 13px;   color: #6b7280;   margin: 0; }
+
+/* ── Formulaire ─────────────────────────────────────────── */
+.form-card {
+  margin: 14px 12px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+  overflow: hidden;
+}
+
+.form-item {
+  --background: #fff;
+  --border-color: #f3f4f6;
+}
+
+.required { color: #ef4444; }
+
+.submit-btn {
+  margin: 16px;
 }

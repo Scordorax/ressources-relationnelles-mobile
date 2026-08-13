@@ -75,13 +75,13 @@ export class SuperAdminCategoriesComponent implements OnInit {
       this.catSvc.create(data).subscribe(created => {
         this.categories.update(list => [...list, created]);
         this.closeModal();
-        this.showToast('Catégorie créée avec succès', 'success');
+        this.showToast('Catégorie créée', 'success');
       });
     }
   }
 
   delete(cat: Category) {
-    if (!confirm(`Supprimer la catégorie "${cat.name}" ?\nLes ressources liées ne seront pas supprimées.`)) return;
+    if (!confirm(`Supprimer "${cat.name}" ?`)) return;
     this.catSvc.delete(cat.id).subscribe(() => {
       this.categories.update(list => list.filter(c => c.id !== cat.id));
       this.showToast('Catégorie supprimée', 'success');

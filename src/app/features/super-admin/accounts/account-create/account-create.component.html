@@ -1,22 +1,64 @@
-<div class="create">
+<!-- Succès -->
+@if (success) {
+  <div class="toast toast--green">
+    <ion-icon name="checkmark-circle"></ion-icon>
+    Compte créé avec succès !
+  </div>
+}
 
-  <h1>Créer un compte</h1>
+<!-- En-tête -->
+<div class="page-header">
+  <ion-button fill="clear" size="small" routerLink="/superadmin/accounts" class="back-btn">
+    <ion-icon slot="start" name="arrow-back-outline"></ion-icon>
+    Retour
+  </ion-button>
+  <div class="page-header__text">
+    <h1 class="page-title">Créer un compte</h1>
+    <p class="page-subtitle">Ajouter un nouvel utilisateur à la plateforme</p>
+  </div>
+</div>
 
-  <ion-input [(ngModel)]="form.firstname" type="text" placeholder="Prénom"></ion-input>
-  <ion-input [(ngModel)]="form.lastname" type="text" placeholder="Nom"></ion-input>
-  <ion-input [(ngModel)]="form.email" type="email" placeholder="Email"></ion-input>
-  <ion-input [(ngModel)]="form.password" type="password" placeholder="Mot de passe"></ion-input>
+<!-- Formulaire -->
+<div class="form-card">
 
-  <ion-item>
-    <ion-label>Rôle</ion-label>
-    <ion-select [(ngModel)]="form.roles">
-      <ion-select-option value="ROLE_USER">USER</ion-select-option>
-      <ion-select-option value="ROLE_MODERATOR">MODERATOR</ion-select-option>
-      <ion-select-option value="ROLE_ADMIN">ADMIN</ion-select-option>
-      <ion-select-option value="ROLE_SUPER_ADMIN">SUPER ADMIN</ion-select-option>
+  <ion-item lines="full" class="form-item">
+    <ion-label position="stacked">Prénom <span class="required">*</span></ion-label>
+    <ion-input [(ngModel)]="form.firstname" type="text" placeholder="Prénom"></ion-input>
+  </ion-item>
+
+  <ion-item lines="full" class="form-item">
+    <ion-label position="stacked">Nom <span class="required">*</span></ion-label>
+    <ion-input [(ngModel)]="form.lastname" type="text" placeholder="Nom"></ion-input>
+  </ion-item>
+
+  <ion-item lines="full" class="form-item">
+    <ion-label position="stacked">Email <span class="required">*</span></ion-label>
+    <ion-input [(ngModel)]="form.email" type="email" placeholder="email@exemple.fr"></ion-input>
+  </ion-item>
+
+  <ion-item lines="full" class="form-item">
+    <ion-label position="stacked">Mot de passe <span class="required">*</span></ion-label>
+    <ion-input [(ngModel)]="form.password" type="password" placeholder="••••••••"></ion-input>
+  </ion-item>
+
+  <ion-item lines="full" class="form-item">
+    <ion-label position="stacked">Rôle</ion-label>
+    <ion-select [(ngModel)]="form.roles" interface="action-sheet">
+      <ion-select-option value="ROLE_USER">Citoyen</ion-select-option>
+      <ion-select-option value="ROLE_MODERATOR">Modérateur</ion-select-option>
+      <ion-select-option value="ROLE_ADMIN">Administrateur</ion-select-option>
+      <ion-select-option value="ROLE_SUPER_ADMIN">Super Admin</ion-select-option>
     </ion-select>
   </ion-item>
 
-  <ion-button expand="block" (click)="submit()">Créer</ion-button>
+  <ion-button
+    expand="block"
+    color="primary"
+    class="submit-btn"
+    [disabled]="loading || !form.firstname || !form.lastname || !form.email || !form.password"
+    (click)="submit()">
+    <ion-icon slot="start" name="person-add-outline"></ion-icon>
+    {{ loading ? 'Création...' : 'Créer le compte' }}
+  </ion-button>
 
 </div>

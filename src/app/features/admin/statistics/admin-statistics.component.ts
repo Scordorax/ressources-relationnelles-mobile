@@ -1,13 +1,22 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonicModule } from '@ionic/angular';
 import { AdminService } from '../../../core/services/admin.service';
 import { PlatformStatistics } from '../../../core/models/statistics.model';
+import {
+  IonButton, IonIcon, IonSpinner
+} from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import {
+  downloadOutline, checkmarkCircle,
+  documentTextOutline, checkmarkCircleOutline,
+  timeOutline, peopleOutline, barChartOutline,
+  checkmarkCircleSharp
+} from 'ionicons/icons';
 
 @Component({
   selector: 'app-admin-statistics',
   standalone: true,
-  imports: [CommonModule, IonicModule],
+  imports: [CommonModule, IonButton, IonIcon, IonSpinner],
   templateUrl: './admin-statistics.component.html',
   styleUrls: ['./admin-statistics.component.scss']
 })
@@ -20,6 +29,14 @@ export class AdminStatisticsComponent implements OnInit {
   toast     = signal<string | null>(null);
   today     = new Date();
 
+  constructor() {
+    addIcons({
+      downloadOutline, checkmarkCircle,
+      documentTextOutline, checkmarkCircleOutline,
+      timeOutline, peopleOutline, barChartOutline
+    });
+  }
+
   ngOnInit() {
     this.adminSvc.getStatistics().subscribe({
       next: (s: any) => { this.stats.set(s); this.loading.set(false); },
@@ -27,7 +44,6 @@ export class AdminStatisticsComponent implements OnInit {
     });
   }
 
-  // ── Export CSV ───────────────────────────────────────────
   exportCSV() {
     const s = this.stats();
     if (!s) return;
@@ -35,12 +51,12 @@ export class AdminStatisticsComponent implements OnInit {
 
     const rows = [
       ['Métrique', 'Valeur', 'Description'],
-      ['Total ressources',          s.total_resources, 'Toutes ressources confondues'],
-      ['Ressources publiées',       s.published,       'En ligne et visibles par tous'],
-      ['Ressources en attente',     s.pending,         'En cours de modération'],
-      ['Ressources non publiées',   s.total_resources - s.published - s.pending, 'Rejetées ou brouillons'],
-      ['Utilisateurs inscrits',     s.total_users,     'Comptes citoyens actifs'],
-      ['Date export',               this.today.toLocaleDateString('fr-FR'), ''],
+      ['Total ressources',        s.total_resources,                         'Toutes ressources confondues'],
+      ['Ressources publiées',     s.published,                               'En ligne et visibles par tous'],
+      ['Ressources en attente',   s.pending,                                 'En cours de modération'],
+      ['Ressources non publiées', s.total_resources - s.published - s.pending, 'Rejetées ou brouillons'],
+      ['Utilisateurs inscrits',   s.total_users,                             'Comptes citoyens actifs'],
+      ['Date export',             this.today.toLocaleDateString('fr-FR'),    ''],
     ];
 
     const csv  = rows.map(r => r.map(v => `"${v}"`).join(';')).join('\n');
@@ -48,17 +64,16 @@ export class AdminStatisticsComponent implements OnInit {
     const url  = URL.createObjectURL(blob);
     const a    = document.createElement('a');
     a.href     = url;
-    a.download = `statistiques_plateforme_${this.today.toISOString().slice(0,10)}.csv`;
+    a.download = `statistiques_${this.today.toISOString().slice(0,10)}.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
 
     this.exporting.set(false);
-    this.showToast('Fichier CSV téléchargé avec succès');
+    this.showToast('Fichier CSV téléchargé');
   }
 
-  // ── Helpers ──────────────────────────────────────────────
   getPublishedPercent(): number {
     const s = this.stats();
     if (!s || s.total_resources === 0) return 0;

@@ -1,244 +1,210 @@
+$purple: #7c3aed;
 $blue:   #2563eb;
 $green:  #16a34a;
 $red:    #dc2626;
-$orange: #ea580c;
-$purple: #7c3aed;
+$orange: #d97706;
 
-/* PAGE */
-.accounts-page {
+/* ── Toast ─────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-
-  &__header {}
-}
-
-.page-title {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: #111827;
-  margin: 0 0 4px;
-}
-
-.page-subtitle {
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 10px;
   font-size: 14px;
-  color: #6b7280;
-  margin: 0;
+  font-weight: 500;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  z-index: 999;
+  white-space: nowrap;
+  animation: slideUp 0.25s ease;
+
+  &--green { background: #ecfdf5; color: $green; border: 1px solid #a7f3d0; }
+  &--red   { background: #fef2f2; color: $red;   border: 1px solid #fecaca; }
+  ion-icon { font-size: 18px; }
 }
 
-/* CARD */
-.table-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  overflow: hidden;
+@keyframes slideUp {
+  from { transform: translateX(-50%) translateY(20px); opacity: 0; }
+  to   { transform: translateX(-50%) translateY(0);    opacity: 1; }
 }
 
-/* TOOLBAR */
-.table-toolbar {
+/* ── En-tête ────────────────────────────────────────────── */
+.page-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem 1.25rem;
+  padding: 20px 16px 8px;
+  background: #fff;
   border-bottom: 1px solid #f3f4f6;
-
-  &__count {
-    font-size: 15px;
-    font-weight: 600;
-    color: #111827;
-  }
-
-  &__right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
 }
 
-/* SEARCH */
-.search-bar {
+.page-header__text {}
+.page-title    { font-size: 1.4rem; font-weight: 700; color: #111827; margin: 0 0 2px; }
+.page-subtitle { font-size: 13px;   color: #6b7280;   margin: 0; }
+
+/* ── Toolbar ────────────────────────────────────────────── */
+.toolbar {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  width: 240px;
+  padding: 10px 12px;
+  background: #fff;
+  border-bottom: 1px solid #f3f4f6;
 
-  &__input {
-    border: none;
-    background: transparent;
-    font-size: 14px;
-    color: #111827;
-    outline: none;
+  &__search {
     flex: 1;
-
-    &::placeholder {
-      color: #9ca3af;
-    }
-  }
-}
-
-/* TABLE */
-.table {
-  width: 100%;
-  border-collapse: collapse;
-
-  &__head {
-    border-bottom: 1px solid #e5e7eb;
+    --border-radius: 10px;
+    --background: #f3f4f6;
+    --box-shadow: none;
+    --padding-start: 0;
+    padding: 0;
+    min-height: 38px;
   }
 
-  &__th {
-    padding: 12px 16px;
+  &__select {
+    min-width: 120px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 6px 10px;
     font-size: 13px;
-    font-weight: 600;
     color: #374151;
-    text-align: left;
-    background: #f9fafb;
-
-    &--right {
-      text-align: right;
-    }
-  }
-
-  &__body .table__row {
-    border-bottom: 1px solid #f3f4f6;
-    transition: background 0.12s;
-
-    &:hover {
-      background: #fafafa;
-    }
-
-    &:last-child {
-      border-bottom: none;
-    }
-  }
-
-  &__td {
-    padding: 14px 16px;
-    font-size: 14px;
-    color: #111827;
-    vertical-align: middle;
-
-    &--muted {
-      color: #6b7280;
-    }
-
-    &--actions {
-      text-align: right;
-      white-space: nowrap;
-    }
-  }
-
-  &__empty {
-    text-align: center;
-    padding: 3rem;
-    color: #9ca3af;
-    font-size: 14px;
+    background: #fff;
+    --padding-start: 8px;
+    --padding-end: 8px;
   }
 }
 
-/* USER */
-.user-cell {
+/* ── Compteur ───────────────────────────────────────────── */
+.list-header {
+  padding: 8px 16px 4px;
+  &__count { font-size: 13px; font-weight: 600; color: #6b7280; }
+}
+
+/* ── État vide / chargement ─────────────────────────────── */
+.state-empty {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  padding: 3rem 1rem;
+  color: #9ca3af;
+  gap: 12px;
+  p { font-size: 14px; margin: 0; }
+  &__icon { font-size: 48px; }
+}
+
+/* ── Liste ──────────────────────────────────────────────── */
+.account-list {
+  padding: 8px 12px;
+  background: transparent;
+}
+
+.account-item {
+  --background: #ffffff;
+  --border-radius: 12px;
+  --padding-start: 12px;
+  --padding-end: 8px;
+  --inner-padding-end: 0;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
 
   &__avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: #dbeafe;
-    color: $blue;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #f5f3ff;
+    color: $purple;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 14px;
+    margin-right: 12px;
     flex-shrink: 0;
   }
+
+  &__label { padding: 12px 0; h2, p, div { margin: 0; } }
 
   &__name {
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
     color: #111827;
+    margin-bottom: 3px !important;
+  }
+
+  &__email {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 5px !important;
+    .meta-icon { font-size: 12px; }
+  }
+
+  &__badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 4px !important;
+  }
+
+  &__date {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #9ca3af;
+    .meta-icon { font-size: 11px; }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 4px 0;
   }
 }
 
-/* ROLE SELECT */
+/* ── Select rôle inline ──────────────────────────────────── */
 .role-select {
-  padding: 7px 12px;
+  min-width: 110px;
   border: 1px solid #e5e7eb;
   border-radius: 8px;
-  background: #fff;
-  font-size: 13px;
+  padding: 4px 8px;
+  font-size: 12px;
   color: #374151;
-  outline: none;
-  cursor: pointer;
-  transition: border-color 0.12s;
-
-  &:hover {
-    border-color: #9ca3af;
-  }
-
-  &:focus {
-    border-color: $blue;
-  }
+  background: #f9fafb;
+  --padding-start: 6px;
+  --padding-end: 6px;
 }
 
-/* ACTIONS */
-.action-icon {
+/* ── Badges rôle ─────────────────────────────────────────── */
+.role-badge {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  transition: background 0.12s;
-  margin-left: 4px;
-
-  &--delete {
-    color: $red;
-
-    &:hover {
-      background: #fef2f2;
-    }
-  }
-}
-
-/* CREATE BUTTON */
-.create-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 16px;
-  border: none;
-  border-radius: 10px;
-  background: #2563eb;
-  color: white;
-  font-size: 14px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
   font-weight: 500;
-  cursor: pointer;
-  transition:
-    background 0.12s,
-    transform 0.12s;
 
-  &:hover {
-    background: #1d4ed8;
-  }
+  &.role--gray   { background: #f3f4f6; color: #374151; }
+  &.role--blue   { background: #eff6ff; color: $blue; }
+  &.role--orange { background: #fff7ed; color: $orange; }
+  &.role--purple { background: #f5f3ff; color: $purple; }
+}
 
-  &:active {
-    transform: scale(0.98);
-  }
-
-  svg {
-    flex-shrink: 0;
-  }
-
-  
+/* ── Boutons d'action ────────────────────────────────────── */
+.action-btn {
+  --padding-start: 6px;
+  --padding-end: 6px;
+  height: 32px;
+  width: 32px;
+  ion-icon { font-size: 20px; }
 }
