@@ -9,10 +9,14 @@ import { CategoryService } from '../../../core/services/category.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { Resource } from '../../../core/models/resource.model';
 import { Category } from '../../../core/models/category.model';
-import { NavbarComponent } from '../../../shared/components/navbar/navbar.component';
-import { FooterComponent } from '../../../shared/components/footer/footer.component';
 import { PlatformStatistics } from '../../../core/models/statistics.model';
 import { StatService } from '../../../core/services/stat.service';
+import { addIcons } from 'ionicons';
+import {
+  searchOutline, eyeOutline, bookOutline, peopleOutline,
+  trendingUpOutline, bulbOutline, hardwareChipOutline,
+  leafOutline, schoolOutline, musicalNotesOutline
+} from 'ionicons/icons';
 
 @Component({
   selector: 'app-home',
@@ -40,18 +44,24 @@ export class HomeComponent implements OnInit {
   popularResources = signal<Resource[]>([]);
   categories = signal<Category[]>([]);
 
+  constructor() {
+    addIcons({
+      searchOutline, eyeOutline, bookOutline, peopleOutline,
+      trendingUpOutline, bulbOutline, hardwareChipOutline,
+      leafOutline, schoolOutline, musicalNotesOutline
+    });
+  }
 
-
-  // Icônes par catégorie
+  // Icônes par catégorie (noms valides Ionicons v7)
   categoryIcons: Record<string, string> = {
-    'Démocratie': 'book',
-    'Méthodologie': 'users',
-    'Finances': 'trending-up',
-    'Inspiration': 'book',
-    'Technologie': 'users',
-    'Environnement': 'trending-up',
-    'Éducation': 'book',
-    'Culture': 'users',
+    'Démocratie':   'book-outline',
+    'Méthodologie': 'people-outline',
+    'Finances':     'trending-up-outline',
+    'Inspiration':  'bulb-outline',
+    'Technologie':  'hardware-chip-outline',
+    'Environnement':'leaf-outline',
+    'Éducation':    'school-outline',
+    'Culture':      'musical-notes-outline',
   };
 
   ngOnInit() {
